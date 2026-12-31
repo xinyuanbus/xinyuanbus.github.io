@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>薪原客運｜Roblox 虛擬客運官方網站</title>
+<meta name="description" content="薪原客運（Xinyuan Bus）官方網站。Roblox 平台上的虛擬公車客運，提供最新公告、營運路線查詢、路線圖、行事曆、車輛展示與訪客回饋。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="薪原客運">
+<meta property="og:title" content="薪原客運｜Roblox 虛擬客運官方網站">
+<meta property="og:description" content="最新公告、營運路線查詢、行事曆、車輛展示與訪客回饋。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lights" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas>
+<div class="top">
+  <img data-logo src="logo.png" alt="">
+  <b>薪原客運</b>
+  <button id="menuBtn" aria-expanded="false" aria-controls="side">選單</button>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#home">
+      <img data-logo src="logo.png" alt="薪原客運標誌">
+      <span><b>薪原客運</b><small>XINYUAN BUS</small></span>
+    </a>
+    <nav aria-label="主選單">
+      <div class="grp" data-g="home"><div class="grow"><a href="#home">首頁</a><button class="gtog" type="button" aria-expanded="false" aria-label="展開或收合首頁的子選單">▾</button></div>
+        <div class="sub" hidden><a href="#calendar">行事曆</a><a href="#vehicles">車輛展示</a></div></div>
+      <div class="grp" data-g="routes"><div class="grow"><a href="#routes">營運路線查詢</a><button class="gtog" type="button" aria-expanded="false" aria-label="展開或收合營運路線查詢的子選單" hidden>▾</button></div><div class="sub" hidden></div></div>
+      <div class="grp" data-g="notice"><div class="grow"><a href="#notice">訪客須知</a><button class="gtog" type="button" aria-expanded="false" aria-label="展開或收合訪客須知的子選單" hidden>▾</button></div><div class="sub" hidden></div></div>
+      <div class="grp" data-g="feedback"><div class="grow"><a href="#feedback">訪客回饋</a><button class="gtog" type="button" aria-expanded="false" aria-label="展開或收合訪客回饋的子選單" hidden>▾</button></div><div class="sub" hidden></div></div>
+      <div class="grp" data-g="about"><div class="grow"><a href="#about">關於我們</a><button class="gtog" type="button" aria-expanded="false" aria-label="展開或收合關於我們的子選單">▾</button></div>
+        <div class="sub" hidden><a href="#staff">人事列表</a></div></div>
+      <div class="grp" data-g="zone"><div class="grow"><a class="ext" data-staff href="#home" rel="nofollow">員工專區</a><button class="gtog" type="button" aria-expanded="false" aria-label="展開或收合員工專區的子選單" hidden>▾</button></div><div class="sub" hidden></div></div>
+    </nav>
+    <div class="foot">© 薪原客運<span class="xmas-only" style="display:inline"> 🎄</span></div>
+  </aside>
+  <main>
+    <section class="page on" id="p-home">
+      <div class="hero">
+        <img data-logo src="logo.png" alt="薪原客運標誌">
+        <h1>薪原客運</h1>
+        <p class="xmas-only xmas-greet">🎄 聖誕快樂 Merry Christmas 🎄</p>
+        <p>安全第一，準時可靠，服務至上</p>
+      </div>
+      <p class="intro">薪原客運（Xinyuan Bus）是 Roblox 平台上的虛擬公車客運。目前營運路線：<span id="introRoutes">101路、170路、2011路、2011B路、5601路、9003路、9088路、9101路</span>。</p>
+      <section class="news" aria-labelledby="newsTitle">
+        <h2 id="newsTitle">最新公告</h2>
+        <div class="bar"></div>
+        <div class="months" id="months" role="tablist" aria-label="公告月份"></div>
+        <div class="empty" id="newsBody" role="tabpanel" hidden>目前沒有公告</div>
+      </section>
+    </section>
+    <section class="page" id="p-routes">
+      <h1>營運路線查詢</h1><div class="bar"></div>
+      <div class="rm-filter">
+        <div class="rm-filter-item">
+          <label class="lab" for="area">選擇地區</label>
+          <select id="area">
+            <option value="">請選擇</option>
+            <option value="taoyuan">桃園</option>
+            <option value="xinyuan">薪原</option>
+            <option value="taipei">台北</option>
+          </select>
+        </div>
+        <div class="rm-filter-item">
+          <label class="lab" for="route">選擇路線</label>
+          <select id="route" disabled><option value="">請先選擇地區</option></select>
+        </div>
+        <button class="btn" id="routeSearch" type="button" disabled>搜尋</button>
+      </div>
+      <div class="rm-quick" id="routeQuickBar" aria-label="快速檢視路線圖"></div>
+      <div class="empty" id="areaBody" aria-live="polite" hidden>請先選擇地區</div>
+      <div id="routeResult" hidden>
+        <h2 class="blk-h" id="routeTitle"></h2>
+        <!-- 訪客進來直接看到的路線圖成品（自動依視窗縮放） -->
+        <div class="rm-public-wrap" id="rmPublicWrap" hidden>
+          <div class="rm-public-stage" id="rmPublicStage">
+            <div class="rm-public-scaler" id="rmPublicScaler"></div>
+          </div>
+          <p class="rm-public-hint">路線圖為最新公布版本；實際發車時間以現場公告為準。</p>
+        </div>
+        <div class="blocks" id="routeBlocks" data-page=""></div>
+        <div class="empty" id="routeEmpty">此路線資訊尚未提供</div>
+      </div>
+    </section>
+    <section class="page" id="p-calendar"><h1>行事曆</h1><div class="bar"></div><div id="calApp"></div></section>
+    <section class="page" id="p-vehicles"><h1>車輛展示</h1><div class="bar"></div><div id="vcApp"></div></section>
+    <section class="page" id="p-notice"><h1>訪客須知</h1><div class="bar"></div><div class="blank"></div></section>
+    <section class="page" id="p-feedback">
+      <h1>訪客回饋</h1><div class="bar"></div>
+      <div class="fb">
+        <label class="lab" for="fbDriver">駕駛名稱</label>
+        <select id="fbDriver"><option value="">請選擇駕駛</option><option>烤鴨</option><option>Allen</option><option>Theguy</option><option>Eason</option><option>小E</option><option>Nexael</option><option>蜘蛛</option><option>阿子</option></select>
+        <label class="lab" for="fbPlate">車牌</label>
+        <select id="fbPlate"><option value="">請選擇車牌</option></select>
+        <label class="lab" for="fbRoute">路線</label>
+        <select id="fbRoute"><option value="">請選擇路線</option><option>101路</option><option>170路</option><option>2011路</option><option>2011B路</option><option>5601路</option><option>9003路</option><option>9088路</option><option>9101路</option></select>
+        <label class="lab" for="fbTime">日期時間</label>
+        <input id="fbTime" type="datetime-local">
+        <label class="lab" for="fbText">回饋內容</label>
+        <textarea id="fbText" placeholder="請輸入您的回饋"></textarea>
+        <button class="btn" id="fbSend" type="button">送出回饋</button>
+        <div class="empty" id="fbMsg" aria-live="polite" hidden></div>
+        <input id="fbWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      </div>
+    </section>
+    <section class="page" id="p-about"><h1>關於我們</h1><div class="bar"></div><div class="blank"></div></section>
+    <section class="page" id="p-staff"><h1>人事列表</h1><div class="bar"></div><div id="stApp"></div></section>
+  </main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
