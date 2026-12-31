@@ -87,7 +87,7 @@ var LOGO="logo.png",LOGO_HAT="logo-xmas.png";
     });
     if(h==="routes")rmAutoShowFeatured();
     lastH=h;
-    document.title=(h==="home"?"薪原客運｜Roblox 虛擬客運官方網站":titles[h]+"｜薪原客運");
+    document.title=(h==="home"?"薪原客運":titles[h]+"｜薪原客運");
     setMenu(false);window.scrollTo(0,0);
   }
   var mon=document.getElementById("months"),nb=document.getElementById("newsBody"),now=new Date();
